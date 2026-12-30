@@ -5,3 +5,28 @@
   --acc2:light-dark(#0f7a88,#4fc3c7);
   --acc-deep:#173a85;
 }
+/* 애드온 페이지와 자주 묻는 것 */
+.feat .steps p{margin-bottom:0}
+.feat .steps li::before{content:counter(s);left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc-fill)}
+.feat .steps li:last-child{padding-bottom:0}
+.feat .steps>li{padding:2px 0 26px 48px;margin:0}
+.three-up{margin-top:48px}
+.prose.wide{max-width:none}
+.needs code,.note code{white-space:nowrap}
+.feat figure.msg{border:0;background:none;overflow:visible}
+.msg .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:15px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--acc-deep) 45%,transparent)}
+.msg .card p{color:var(--ink);margin:0 0 10px}
+.msg .card p:last-child{margin:0}
+.msg .card .ttl{font-weight:700}
+.msg .who{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.msg .av{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--acc-fill),var(--acc-deep));color:#fff;display:grid;place-items:center;font-weight:700}
+.msg .nm{font-weight:700}
+.msg .app{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--mute)}
+.msg .tm,.msg figcaption{color:var(--mute);font-size:13px}
+.msg figcaption{margin-top:10px}
+.msg .lnk{color:var(--acc)}
+.faq{margin:24px 0 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 0;font-size:17px;font-weight:500}
+.faq summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.faq p{margin:0 0 18px;color:var(--mute);max-width:72ch}

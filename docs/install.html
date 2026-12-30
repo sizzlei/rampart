@@ -16,6 +16,7 @@
   <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Rampart</a>
   <nav aria-label="페이지 메뉴">
     <a href="./">소개</a>
+    <a href="addons.html">애드온</a>
     <a href="install.html" aria-current="page">설치</a>
     <a class="hide-s" href="https://github.com/sizzlei/rampart/issues">문의</a>
   </nav>
@@ -50,6 +51,7 @@
           <tr><td>데이터 폴더</td><td>다시 시작해도 남는 디스크</td><td>암호화한 설정 파일이 들어갑니다</td></tr>
           <tr><td>HTTPS 프록시</td><td>로드 밸런서나 nginx</td><td>Rampart 는 HTTP 로만 응답하므로 앞에 두기를 권합니다</td></tr>
           <tr><td>OTP 앱</td><td>관리자의 휴대전화</td><td>6자리 코드를 쓰는 일반 OTP 앱</td></tr>
+          <tr><td>라이센스 키</td><td>사용자와 DB 를 등록할 때</td><td>설치할 때나 나중에 시스템 설정에서 넣습니다. 받는 방법은 첫 배포 때 안내합니다</td></tr>
           <tr><td>AWS · Slack</td><td>선택</td><td>없어도 설치하고 쓸 수 있습니다. 데이터 리포트의 Excel 내려받기에는 Slack 이 필요합니다</td></tr>
         </tbody>
       </table></div>
@@ -80,7 +82,7 @@ GRANT ALL ON `rampart`.* TO 'rampart_install'@'%' WITH GRANT OPTION;</code></pre
         </li>
       </ol>
       <div class="callout warn"><b>패스프레이즈를 잃으면 되살릴 수 없습니다</b><p>저장된 DB 비밀번호와 OTP 를 풀 수 없게 됩니다. 메타 DB 백업과 다른 곳에 보관합니다. 마스터 키를 AWS KMS 로 보호하도록 고를 수도 있습니다.</p></div>
-      <p>설치가 끝나면 <code>/health/ready</code> 가 200 으로 응답합니다.</p>
+      <p>설치가 끝나면 <code>/health/ready</code> 가 200 으로 응답합니다. AWS 의 DB 목록이나 테이블 구조를 자동으로 모으려면 이어서 <a href="addons.html#connect">애드온을 연결</a>합니다.</p>
 
       <h2 id="network">네트워크</h2>
       <div class="cmp"><table>
@@ -113,6 +115,7 @@ GRANT ALL ON `rampart`.* TO 'rampart_install'@'%' WITH GRANT OPTION;</code></pre
         <tbody>
           <tr><td>서버가 뜨지 않고 패스프레이즈를 말한다</td><td>환경변수가 없거나 설치할 때 정한 값과 다릅니다</td></tr>
           <tr><td>서버가 뜨지 않고 폴더 권한을 말한다</td><td>데이터 폴더는 0700, 설정 파일은 0600 이어야 합니다</td></tr>
+          <tr><td>등록할 때 라이센스 안내가 나온다</td><td>시스템 설정의 라이센스에서 상태, 만료일, 한도를 봅니다</td></tr>
           <tr><td>로그인이나 저장이 403 이다</td><td>접속한 주소와 시스템 설정의 서비스 주소가 다릅니다</td></tr>
           <tr><td>로그인해도 다시 로그인 화면이다</td><td>HTTP 로 접속하는데 보안 쿠키가 켜져 있습니다</td></tr>
           <tr><td>감사 로그의 IP 가 모두 같다</td><td>신뢰 프록시가 비어 있습니다</td></tr>

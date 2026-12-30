@@ -2,7 +2,7 @@
 
 **필요한 DB 계정만, 필요한 사람에게.** 여러 DB 의 접속 정보, 계정, 비밀번호, 권한을 한곳에서 다루고 누가 무엇을 했는지 남기는 설치형 DB 관리 도구입니다.
 
-[소개 페이지](https://sizzlei.github.io/rampart/) · [설치 안내](https://sizzlei.github.io/rampart/install.html) · [문의](https://github.com/sizzlei/rampart/issues)
+[소개 페이지](https://sizzlei.github.io/rampart/) · [애드온](https://sizzlei.github.io/rampart/addons.html) · [설치 안내](https://sizzlei.github.io/rampart/install.html) · [문의](https://github.com/sizzlei/rampart/issues)
 
 > 첫 배포를 준비하고 있습니다. 아직 내려받을 수 있는 파일은 없습니다.
 
@@ -52,6 +52,7 @@
 | 서버 | CPU 1개, 메모리 512MB 부터 |
 | 메타 DB | MySQL 8.0 이상(MariaDB 는 지원하지 않습니다) |
 | 로그인 | 관리자의 OTP 앱 |
+| 라이센스 키 | 사용자와 DB 를 등록할 때. 받는 방법은 첫 배포 때 안내합니다 |
 | AWS · Slack | 선택 |
 
 서버를 띄우고 로그에 나온 주소를 브라우저로 열면 설치 마법사가 세 단계로 안내합니다. 자세한 순서는 [설치 안내](https://sizzlei.github.io/rampart/install.html)에 있습니다.
@@ -61,7 +62,7 @@
 | 구성 | 하는 일 | 필요한가 | 상태 |
 |---|---|---|---|
 | Rampart 서버 | 화면, 계정과 권한, 정기 점검, 외부 연동 API | 필수 | 첫 배포 준비 중 |
-| 애드온팩 | AWS 의 DB 목록과 테이블 구조를 자동으로 수집 | 선택 | 개발 예정 |
+| [애드온팩](https://sizzlei.github.io/rampart/addons.html) | AWS 의 DB 목록과 테이블 구조 수집, 유지 관리 알림, 스냅샷 · 로그 정리, Jira 옵션 동기화 | 선택 | 첫 배포 준비 중 |
 | 데스크톱 앱 | Rampart 계정으로 로그인해 쓰는 DBA 용 앱과 쿼리 도구 | 선택 | 개발 예정 |
 
 서버만 설치해도 직접 등록한 DB 를 관리할 수 있습니다.

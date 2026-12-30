@@ -19,6 +19,7 @@
   <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Rampart</a>
   <nav aria-label="페이지 메뉴">
     <a href="./" aria-current="page">소개</a>
+    <a href="addons.html">애드온</a>
     <a href="install.html">설치</a>
     <a class="hide-s" href="https://github.com/sizzlei/rampart/issues">문의</a>
   </nav>
@@ -46,6 +47,18 @@
       <div><small>결과</small><strong>내 계정 화면</strong><span>허용된 것만 표시</span></div>
     </div>
   </div></section>
+
+  <div class="wrap">
+    <div class="sec-head"><h2>쓰는 사람마다 필요한 화면만 보입니다</h2><p>메뉴와 기능은 역할로, 볼 수 있는 DB 계정은 그룹으로 정합니다. 권한이 없는 메뉴는 보이지 않습니다.</p></div>
+    <div class="cmp"><table>
+      <thead><tr><th>쓰는 사람</th><th>하던 일</th><th>Rampart 에서</th></tr></thead>
+      <tbody>
+        <tr><td>개발자</td><td>접속 주소와 비밀번호를 DBA 에게 물어봅니다</td><td>내 그룹에 허용된 DB 의 주소와 계정을 직접 봅니다</td></tr>
+        <tr><td>DBA</td><td>DB 마다 접속해 계정을 만들고 엑셀에 적습니다</td><td>여러 DB 에 계정을 한 번에 적용하고, 실제 DB 와 다른 계정을 찾습니다</td></tr>
+        <tr><td>관리자</td><td>누가 어떤 계정을 아는지 확인하기 어렵습니다</td><td>그룹과 역할로 권한을 정하고 감사 로그로 확인합니다</td></tr>
+      </tbody>
+    </table></div>
+  </div>
 
   <div class="wrap" id="features">
     <div class="sec-head"><h2>DB 계정을 물어보고 전해 주는 일을 줄입니다</h2><p>접속 주소와 비밀번호를 메신저나 문서로 주고받는 대신, 허용된 사람이 화면에서 직접 봅니다.</p></div>
@@ -128,11 +141,57 @@
       <figure><img src="images/setup.webp" alt="설치 마법사 1단계: DB 주소, 포트, 이름, 설치 계정과 서비스 계정 입력" width="2880" height="1800" loading="lazy"></figure>
     </section>
 
-    <div class="sec-head"><h2>필요한 것은 셋입니다</h2></div>
+    <div class="sec-head"><h2>이런 일도 할 수 있습니다</h2></div>
+    <div class="needs">
+      <div><b>비밀번호 일괄 변경</b><p>고른 DB 의 비밀번호를 한 번에 바꿉니다. 승인 티켓 번호와 OTP 를 받고 회차로 남깁니다. 허용한 소속에서만 됩니다.</p></div>
+      <div><b>공통 계정</b><p>모니터링이나 점검용 계정을 한 번 정의해 여러 DB 에 만들고, 필요 없으면 회수합니다.</p></div>
+      <div><b>임시 계정 페이지</b><p>외부 사람에게 기간을 정해 계정을 보여 줍니다. 링크를 열 때 인증 코드를 따로 확인합니다.</p></div>
+      <div><b>키스토어</b><p>API 키 같은 비밀값을 그룹이 함께 보관합니다. 값은 암호화해 저장합니다.</p></div>
+      <div><b>외부 연동</b><p>조회 API 토큰을 발급하고, 다른 서비스가 Rampart 계정으로 로그인하게 합니다. AI 도구는 MCP 로 연결합니다.</p></div>
+      <div><b>AWS 메뉴</b><p>AWS 계정을 등록하면 보안 그룹, 백업 상태, Secret, 스냅샷 복제 메뉴가 열립니다. 없으면 숨습니다.</p></div>
+    </div>
+
+    <div class="sec-head"><h2>애드온을 켜면 목록과 구조가 스스로 채워집니다</h2><p>서버만으로도 쓸 수 있습니다. AWS 의 DB 를 자동으로 가져오거나 테이블을 검색하고 싶을 때 필요한 것만 켭니다.</p></div>
+    <section class="feat">
+      <div class="txt">
+        <h3>테이블을 이름이나 코멘트로 찾습니다</h3>
+        <p>여러 DB 의 테이블, 컬럼, 인덱스를 한 화면에서 찾습니다. 데이터는 읽지 않고 구조만 모읍니다.</p>
+        <ul>
+          <li>「주문」처럼 코멘트에 적은 말로도 검색</li>
+          <li>바뀐 테이블과 컬럼은 변경 이력으로 남음</li>
+          <li>유지 관리 예정과 만료되는 DB 는 Slack 으로 알림</li>
+          <li><a href="addons.html">애드온 일곱 가지 보기</a></li>
+        </ul>
+      </div>
+      <figure><img src="images/schema-search.webp" alt="스키마 메타 화면: 「주문」으로 찾은 테이블 5개가 DB, 코멘트, 행 수, 크기와 함께 보임" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <div class="sec-head"><h2>비밀번호를 맡기는 도구라서 이렇게 지킵니다</h2></div>
+    <div class="cmp"><table>
+      <thead><tr><th>항목</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td>저장</td><td>DB 비밀번호, 키스토어, OTP 를 마스터 키로 암호화합니다. 마스터 키는 패스프레이즈나 AWS KMS 로 감쌉니다</td></tr>
+        <tr><td>로그인</td><td>이메일과 OTP 로 로그인합니다. 연속으로 틀리면 잠급니다</td></tr>
+        <tr><td>위험한 작업</td><td>실제 DB 를 바꾸는 비밀번호 일괄 변경과 공통 계정 적용은 OTP 를 다시 받습니다</td></tr>
+        <tr><td>외부 접속</td><td>글꼴과 스크립트까지 실행 파일에 들어 있어 외부 CDN 을 부르지 않습니다. 라이센스도 서버 안에서 확인합니다</td></tr>
+        <tr><td>기록</td><td>로그인과 권한, 계정, 설정 변경을 수행자와 접속 IP 와 함께 남깁니다</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sec-head"><h2>설치할 때 준비할 것은 셋입니다</h2></div>
     <div class="needs">
       <div><b>서버 하나</b><p>실행 파일 하나로 웹과 스케줄러가 함께 돕니다. CPU 1개, 메모리 512MB 로 시작할 수 있습니다.</p></div>
       <div><b>MySQL 하나</b><p>MySQL 8.0 이상. 테이블은 설치 마법사가 만듭니다. MariaDB 는 지원하지 않습니다.</p></div>
       <div><b>OTP 앱</b><p>비밀번호 대신 이메일과 OTP 로 로그인합니다. Slack 과 AWS 연동은 선택입니다.</p></div>
+    </div>
+
+    <div class="sec-head"><h2>자주 묻는 것</h2></div>
+    <div class="faq">
+      <details><summary>AWS 를 쓰지 않아도 되나요?</summary><p>됩니다. DB 를 주소로 직접 등록하면 계정 관리, 검증, 점검을 모두 쓸 수 있습니다. AWS 전용 메뉴만 숨습니다.</p></details>
+      <details><summary>계정을 추가하면 실제 DB 에도 만들어지나요?</summary><p>계정 추가, 수정, 삭제는 Rampart 에 저장된 정보만 바꿉니다. 실제 DB 의 계정을 바꾸는 것은 공통 계정 적용과 회수, 비밀번호 일괄 변경, AWS 마스터 비밀번호 변경입니다.</p></details>
+      <details><summary>Rampart 가 멈추면 서비스도 멈추나요?</summary><p>아닙니다. 애플리케이션은 DB 에 직접 접속하고 Rampart 를 거치지 않습니다. 멈춘 동안에는 화면에서 계정을 볼 수 없고 예약한 점검이 돌지 않습니다.</p></details>
+      <details><summary>라이센스가 필요한가요?</summary><p>사용자와 DB, 애드온을 새로 등록할 때 라이센스 키가 필요합니다. 만료되어도 등록해 둔 것은 계속 쓸 수 있습니다. 키를 받는 방법은 첫 배포 때 안내합니다.</p></details>
+      <details><summary>쿼리를 실행하는 도구인가요?</summary><p>아닙니다. 접속 정보와 계정을 관리합니다. DB 접속에는 쓰던 클라이언트를 그대로 씁니다. 관리자가 허용한 조회를 실행하는 데이터 리포트만 있습니다.</p></details>
     </div>
   </div>
 
