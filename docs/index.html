@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rampart: DB 계정과 접근 권한을 한곳에서</title>
+<meta name="description" content="여러 DB 의 접속 정보, 계정, 비밀번호, 권한을 한곳에서 다루고 누가 무엇을 했는지 남기는 설치형 DB 관리 도구입니다.">
+<meta property="og:title" content="Rampart: DB 계정과 접근 권한을 한곳에서">
+<meta property="og:description" content="여러 DB 의 접속 정보, 계정, 비밀번호, 권한을 한곳에서 다루고 누가 무엇을 했는지 남기는 설치형 DB 관리 도구입니다.">
+<meta property="og:image" content="https://sizzlei.github.io/rampart/images/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Rampart</a>
+  <nav aria-label="페이지 메뉴">
+    <a href="./" aria-current="page">소개</a>
+    <a href="install.html">설치</a>
+    <a class="hide-s" href="https://github.com/sizzlei/rampart/issues">문의</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div class="intro">
+      <span class="eyebrow">설치형 · Go + MySQL · 첫 배포 준비 중</span>
+      <h1>필요한 DB 계정만, 필요한 사람에게</h1>
+      <p class="lead">Rampart 는 DB 를 관리하는 팀과 쓰는 팀이 함께 쓰는 화면입니다. 관리자가 DB 와 계정을 등록하고 그룹에 허용하면, 개발자는 자기 그룹에 허용된 접속 주소와 계정만 봅니다. 여러분의 서버에 설치하고, 데이터도 여러분의 MySQL 에 저장합니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="#features">화면 보기</a>
+        <a class="btn" href="install.html">설치 안내</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="shot"><img src="images/my-accounts.webp" alt="나의 DB 계정 정보 화면: order-dev 그룹에 허용된 DB 3개의 엔드포인트와 계정 4개, 비밀번호는 가려져 있음" width="2880" height="1800"></div>
+    </div>
+    <div class="route" aria-label="계정이 개발자에게 보이기까지">
+      <div><small>무엇을</small><strong>DB 등록</strong><span>주소와 엔진</span></div>
+      <div><small>어떤 계정</small><strong>계정 등록</strong><span>비밀번호는 암호화 저장</span></div>
+      <div><small>누구에게</small><strong>그룹</strong><span>사용자와 역할</span></div>
+      <div><small>어디까지</small><strong>접근 허용</strong><span>그룹에 계정을 부여</span></div>
+      <div><small>결과</small><strong>내 계정 화면</strong><span>허용된 것만 표시</span></div>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="features">
+    <div class="sec-head"><h2>DB 계정을 물어보고 전해 주는 일을 줄입니다</h2><p>접속 주소와 비밀번호를 메신저나 문서로 주고받는 대신, 허용된 사람이 화면에서 직접 봅니다.</p></div>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>그룹에 한 번 허용하면 새로 온 사람도 바로 봅니다</h3>
+        <p>계정을 사람마다 나눠 주지 않고 그룹에 허용합니다. 사용자를 그룹에 넣거나 빼면 볼 수 있는 계정도 함께 바뀝니다.</p>
+        <ul>
+          <li>계정 하나씩, 또는 서비스 · 배치 같은 유형 전체를 허용</li>
+          <li>사용자가 그룹 가입을 요청하면 관리자가 승인</li>
+          <li>메뉴와 기능은 역할로 따로 제어</li>
+        </ul>
+      </div>
+      <figure><img src="images/group-access.webp" alt="그룹 DB 접근 제어 화면: order-dev 그룹에 delivery-db, members-db, orders-db 의 계정이 유형별로 허용된 상태" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>클라우드 밖의 DB 도 같은 목록에서 관리합니다</h3>
+        <p>IDC 나 직접 운영하는 서버의 DB 를 주소만으로 등록합니다. AWS 계정이 없어도 쓸 수 있습니다.</p>
+        <ul>
+          <li>MySQL · PostgreSQL · Oracle</li>
+          <li>접속 암호화와 CA 인증서 확인을 DB 마다 선택</li>
+          <li>AWS 계정을 등록하면 AWS 전용 메뉴가 열림</li>
+        </ul>
+      </div>
+      <figure><img src="images/register.webp" alt="데이터베이스 등록 창: 단독 인스턴스와 클러스터 선택, 소속, 식별자, 엔진, 엔드포인트와 포트 입력" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>등록하지 않은 계정이 남아 있으면 찾아냅니다</h3>
+        <p>실제 DB 의 계정 목록을 Rampart 에 등록된 계정과 양쪽으로 대조합니다.</p>
+        <ul>
+          <li>DB 에만 있는 계정은 「미등록」, Rampart 에만 있는 계정은 「고아」로 표시</li>
+          <li>저장된 비밀번호로 접속되는지도 선택해서 확인</li>
+          <li>결과는 회차로 남음</li>
+        </ul>
+      </div>
+      <figure><img src="images/verify.webp" alt="계정 검증 결과 화면: 정상 3개, orders-db 의 old_report 계정이 미등록으로 표시됨" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>점검 SQL 은 한 번만 쓰고, 결과는 회차로 남깁니다</h3>
+        <p>점검 항목마다 엔진별 SQL 을 적어 두면 고른 DB 에서 실행하고 결과를 모읍니다.</p>
+        <ul>
+          <li>매일 · 매주 · 매월 · N일 간격으로 자동 실행</li>
+          <li>결과는 Excel 로 내려받기</li>
+          <li>대상별 증적 파일을 서버나 S3 에 저장</li>
+        </ul>
+      </div>
+      <figure><img src="images/inspection.webp" alt="DB 정기 점검 화면: 1회차 성공, 대상 2개에서 항목 8건 성공, 증적 받기 버튼" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>누가 언제 무엇을 했는지 감사 로그로 확인합니다</h3>
+        <p>로그인, 권한, 계정, 설정 변경을 수행자와 접속 IP 와 함께 기록합니다.</p>
+        <ul>
+          <li>기간 · 유형 · 수행자 · 성공 여부로 찾기</li>
+          <li>CSV 로 내보내기</li>
+          <li>오래된 기록은 압축해 다른 저장소로 백업</li>
+        </ul>
+      </div>
+      <figure><img src="images/audit.webp" alt="감사 로그 화면: 최근 7일 활동 52건, 로그인 실패 1건, 시각과 수행자와 대상이 적힌 목록" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <section class="feat">
+      <div class="txt">
+        <h3>설치는 화면 세 단계로 끝나고 재시작이 없습니다</h3>
+        <p>설정 파일이 없으면 설치 모드로 뜹니다. DB 연결, 주소와 보안, 관리자를 차례로 넣으면 로그인 화면이 열립니다.</p>
+        <ul>
+          <li>DB · 테이블 · 서비스 계정을 마법사가 만듦</li>
+          <li>설치에 쓴 관리자 계정은 저장하지 않음</li>
+          <li>접속 정보와 마스터 키는 패스프레이즈로 암호화</li>
+        </ul>
+      </div>
+      <figure><img src="images/setup.webp" alt="설치 마법사 1단계: DB 주소, 포트, 이름, 설치 계정과 서비스 계정 입력" width="2880" height="1800" loading="lazy"></figure>
+    </section>
+
+    <div class="sec-head"><h2>필요한 것은 셋입니다</h2></div>
+    <div class="needs">
+      <div><b>서버 하나</b><p>실행 파일 하나로 웹과 스케줄러가 함께 돕니다. CPU 1개, 메모리 512MB 로 시작할 수 있습니다.</p></div>
+      <div><b>MySQL 하나</b><p>MySQL 8.0 이상. 테이블은 설치 마법사가 만듭니다. MariaDB 는 지원하지 않습니다.</p></div>
+      <div><b>OTP 앱</b><p>비밀번호 대신 이메일과 OTP 로 로그인합니다. Slack 과 AWS 연동은 선택입니다.</p></div>
+    </div>
+  </div>
+
+  <section class="start" id="start"><div class="wrap grid">
+    <div>
+      <h2>첫 배포를 준비하고 있습니다</h2>
+      <p>아직 내려받을 수 있는 파일은 없습니다. 준비할 서버와 DB, 설치 순서는 설치 안내에서 미리 볼 수 있습니다.</p>
+      <div class="cta">
+        <a class="btn" href="install.html">설치 안내</a>
+        <a class="btn ghost" href="https://github.com/sizzlei/rampart/issues">문의하기</a>
+      </div>
+    </div>
+    <div class="code"><pre><code><span class="c"># 설정 파일이 없으면 설치 모드로 뜹니다</span>
+./rampart
+
+<span class="c"># 로그에 나온 주소를 브라우저로 엽니다</span>
+http://127.0.0.1:3000/setup?setup_token=…</code></pre></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Rampart · 문의는 <a href="https://github.com/sizzlei/rampart/issues">GitHub 이슈</a></span>
+  <span>화면은 예시 데이터로 찍었습니다 · 2026-12-30 기준</span>
+  <p class="legal">MySQL, Oracle, PostgreSQL, Amazon Web Services, Slack 은 각 소유자의 상표입니다. Rampart 는 이들과 제휴하거나 보증을 받은 제품이 아닙니다.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

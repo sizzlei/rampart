@@ -1,0 +1,7 @@
+/* 프로젝트 색: 화면의 blue 테마와 맞춘다 */
+:root{
+  --acc:light-dark(#2559c2,#78a6ff);
+  --acc-fill:#2559c2;
+  --acc2:light-dark(#0f7a88,#4fc3c7);
+  --acc-deep:#173a85;
+}

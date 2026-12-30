@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rampart 설치 안내</title>
+<meta name="description" content="Rampart 를 설치하기 전에 준비할 것과 설치 순서, 백업과 업그레이드 방법입니다.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Rampart</a>
+  <nav aria-label="페이지 메뉴">
+    <a href="./">소개</a>
+    <a href="install.html" aria-current="page">설치</a>
+    <a class="hide-s" href="https://github.com/sizzlei/rampart/issues">문의</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap doc-head">
+    <span class="eyebrow">설치 안내 · 처음 설치하는 사람</span>
+    <h1>Rampart 를 새 서버에 설치합니다</h1>
+    <p class="lead">MySQL 하나와 서버 하나를 준비하고, 화면을 따라 세 단계를 입력하면 관리자로 로그인할 수 있습니다.</p>
+  </div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="이 페이지 목차">
+      <a href="#prereq">준비할 것</a>
+      <a href="#account">설치 계정</a>
+      <a href="#install">설치</a>
+      <a href="#network">네트워크</a>
+      <a href="#backup">백업</a>
+      <a href="#upgrade">업그레이드</a>
+      <a href="#trouble">문제 해결</a>
+    </nav>
+
+    <article class="prose">
+      <h2 id="prereq">준비할 것</h2>
+      <div class="callout"><b>첫 배포 준비 중입니다</b><p>아직 내려받을 수 있는 파일은 없습니다. 배포를 시작하면 이 페이지에 받는 방법을 적습니다.</p></div>
+      <div class="cmp"><table>
+        <thead><tr><th>항목</th><th>필요한 것</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>서버</td><td>CPU 1개, 메모리 512MB 부터</td><td>관리하는 DB 가 많으면 늘립니다</td></tr>
+          <tr><td>메타 DB</td><td>MySQL 8.0 이상</td><td>등록 정보와 암호화한 비밀번호를 저장합니다. MariaDB 는 지원하지 않습니다</td></tr>
+          <tr><td>데이터 폴더</td><td>다시 시작해도 남는 디스크</td><td>암호화한 설정 파일이 들어갑니다</td></tr>
+          <tr><td>HTTPS 프록시</td><td>로드 밸런서나 nginx</td><td>Rampart 는 HTTP 로만 응답하므로 앞에 두기를 권합니다</td></tr>
+          <tr><td>OTP 앱</td><td>관리자의 휴대전화</td><td>6자리 코드를 쓰는 일반 OTP 앱</td></tr>
+          <tr><td>AWS · Slack</td><td>선택</td><td>없어도 설치하고 쓸 수 있습니다. 데이터 리포트의 Excel 내려받기에는 Slack 이 필요합니다</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="account">설치 계정</h2>
+      <p>설치 마법사는 이 계정으로 DB 와 테이블, 평소에 쓸 서비스 계정을 만듭니다. <code>root</code> 를 써도 되고, 아래처럼 필요한 권한만 준 계정을 만들어도 됩니다. 비밀번호 자리에는 새 비밀번호를 넣습니다.</p>
+      <div class="code"><pre><code>CREATE USER 'rampart_install'@'%' IDENTIFIED BY '&lt;새 비밀번호&gt;';
+GRANT CREATE USER ON *.* TO 'rampart_install'@'%';
+GRANT ALL ON `rampart`.* TO 'rampart_install'@'%' WITH GRANT OPTION;</code></pre><button class="copy" type="button">복사</button></div>
+      <p>Rampart 는 이 계정을 저장하지 않습니다. 설치가 끝나면 지워도 됩니다.</p>
+
+      <h2 id="install">설치</h2>
+      <ol class="steps">
+        <li><b>서버를 띄웁니다</b>
+          <p>설정 파일이 없으므로 설치 모드로 뜨고, 1회용 토큰이 든 주소가 로그에 나옵니다.</p>
+          <div class="code"><pre><code>./rampart</code></pre><button class="copy" type="button">복사</button></div>
+        </li>
+        <li><b>로그에 나온 주소를 브라우저로 엽니다</b>
+          <p>이 주소를 아는 사람은 누구나 설치할 수 있습니다. 원격 서버라면 SSH 터널로 여는 것이 안전합니다.</p>
+          <div class="code"><pre><code>ssh -L 3000:127.0.0.1:3000 &lt;서버 주소&gt;</code></pre><button class="copy" type="button">복사</button></div>
+        </li>
+        <li><b>세 단계를 입력합니다</b>
+          <p>DB 연결에는 메타 DB 주소와 설치 계정을, 주소와 보안에는 사용자가 접속할 주소와 시간대와 패스프레이즈를, 관리자에는 이메일과 OTP 를 넣습니다. 끝나면 재시작 없이 로그인 화면이 열립니다.</p>
+          <figure><img src="images/setup.webp" alt="설치 마법사 1단계 화면: DB 주소와 설치 계정, 서비스 계정 입력" width="2880" height="1800" loading="lazy"></figure>
+        </li>
+        <li><b>패스프레이즈를 보관합니다</b>
+          <p>비밀 관리 도구에 넣어 둡니다. 다시 시작할 때마다 환경변수 <code>RAMPART_CONFIG_PASSPHRASE</code> 로 넣어야 합니다. 서버를 한 번 다시 시작해 값이 맞는지 확인합니다.</p>
+        </li>
+      </ol>
+      <div class="callout warn"><b>패스프레이즈를 잃으면 되살릴 수 없습니다</b><p>저장된 DB 비밀번호와 OTP 를 풀 수 없게 됩니다. 메타 DB 백업과 다른 곳에 보관합니다. 마스터 키를 AWS KMS 로 보호하도록 고를 수도 있습니다.</p></div>
+      <p>설치가 끝나면 <code>/health/ready</code> 가 200 으로 응답합니다.</p>
+
+      <h2 id="network">네트워크</h2>
+      <div class="cmp"><table>
+        <thead><tr><th>접속</th><th>포트</th><th>언제</th></tr></thead>
+        <tbody>
+          <tr><td>사용자에서 프록시</td><td>443</td><td>화면과 API</td></tr>
+          <tr><td>프록시에서 Rampart</td><td>3000</td><td><code>-port</code> 로 바꿀 수 있습니다</td></tr>
+          <tr><td>Rampart 에서 메타 DB</td><td>3306</td><td>항상</td></tr>
+          <tr><td>Rampart 에서 관리할 DB</td><td>등록한 포트</td><td>계정 작업과 점검</td></tr>
+          <tr><td>Rampart 에서 AWS · Slack</td><td>443</td><td>연동했을 때만</td></tr>
+        </tbody>
+      </table></div>
+      <p>프록시 뒤에 두면 시스템 설정에 서비스 주소와 신뢰 프록시를 넣습니다. 서비스 주소가 실제 접속 주소와 다르면 로그인이 거절됩니다.</p>
+
+      <h2 id="backup">백업</h2>
+      <p>메타 DB 와 패스프레이즈를 함께 백업합니다. 둘 중 하나만 있으면 저장된 비밀번호를 풀 수 없습니다. 점검 증적을 서버에 저장한다면 데이터 폴더도 백업합니다.</p>
+      <p>서버를 옮길 때는 새 서버에서 같은 메타 DB 로 다시 설치합니다. 데이터는 그대로 두고 연결하며, 처음 설치할 때의 패스프레이즈가 필요합니다.</p>
+
+      <h2 id="upgrade">업그레이드</h2>
+      <ol class="steps">
+        <li><b>메타 DB 를 백업합니다</b></li>
+        <li><b>스키마 변경 SQL 이 있으면 먼저 실행합니다</b><p>릴리즈 노트에 적혀 있습니다. 서버가 스스로 테이블을 바꾸지 않습니다.</p></li>
+        <li><b>실행 파일을 바꾸고 다시 시작합니다</b></li>
+      </ol>
+      <p>되돌릴 때는 이전 버전과 백업한 메타 DB 를 함께 되돌립니다.</p>
+
+      <h2 id="trouble">문제 해결</h2>
+      <div class="cmp"><table>
+        <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+        <tbody>
+          <tr><td>서버가 뜨지 않고 패스프레이즈를 말한다</td><td>환경변수가 없거나 설치할 때 정한 값과 다릅니다</td></tr>
+          <tr><td>서버가 뜨지 않고 폴더 권한을 말한다</td><td>데이터 폴더는 0700, 설정 파일은 0600 이어야 합니다</td></tr>
+          <tr><td>로그인이나 저장이 403 이다</td><td>접속한 주소와 시스템 설정의 서비스 주소가 다릅니다</td></tr>
+          <tr><td>로그인해도 다시 로그인 화면이다</td><td>HTTP 로 접속하는데 보안 쿠키가 켜져 있습니다</td></tr>
+          <tr><td>감사 로그의 IP 가 모두 같다</td><td>신뢰 프록시가 비어 있습니다</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>Rampart · 문의는 <a href="https://github.com/sizzlei/rampart/issues">GitHub 이슈</a></span>
+  <span>화면은 예시 데이터로 찍었습니다 · 2026-12-30 기준</span>
+  <p class="legal">MySQL, Oracle, PostgreSQL, Amazon Web Services, Slack 은 각 소유자의 상표입니다. Rampart 는 이들과 제휴하거나 보증을 받은 제품이 아닙니다.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

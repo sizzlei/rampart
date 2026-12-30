@@ -1,0 +1,145 @@
+/* project-pages-kit / site.css
+   Bugle 소개 페이지(docs/index.html)의 스타일을 그대로 옮기고 색만 토큰으로 뺀 파일.
+   프로젝트에서는 이 파일을 고치지 않는다. 색은 assets/theme.css 에서 덮는다.
+   토큰: --acc(글자·선 강조색) --acc-fill(버튼·밴드 채움) --acc2(보조 강조: 라벨·시각) --acc-deep(밴드 위 흰 버튼 글자) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121218);--ink:light-dark(#16151f,#ebeaf3);--mute:light-dark(#5d5b6e,#a3a1b5);--line:light-dark(#e1dfec,#2c2a3a);--soft:light-dark(#f4f3fa,#1b1a25);--acc:light-dark(#5b45e0,#a597ff);--acc-fill:#5b45e0;--acc2:light-dark(#b42f6f,#ff86bd);--card:light-dark(#ffffff,#1e1d29);--acc-deep:#2a1d8f;--warn:light-dark(#a24b00,#f5b85c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:28px;height:28px}
+.bar nav{display:flex;gap:2px;overflow-x:auto}
+.bar nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;min-height:40px;display:flex;align-items:center}
+.bar nav a:hover,.bar nav a:focus-visible{background:var(--soft);outline:none}
+.hero{padding:clamp(40px,6vw,80px) 0 0}
+.hero .intro{max-width:760px}
+.eyebrow{display:inline-block;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:18px}
+h1{font-size:clamp(36px,5.6vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc-fill);border-color:var(--acc-fill);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.stage{position:relative;margin:48px 0 0;padding-bottom:40px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--acc-fill) 35%,transparent)}
+.shot img{display:block;width:100%;height:auto}
+.slack{position:absolute;right:-8px;bottom:0;width:min(400px,46%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.35);font-size:14px;line-height:1.5;animation:land .7s .3s both cubic-bezier(.2,.8,.2,1)}
+@keyframes land{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slack{animation:none}}
+.slack .who{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.slack .av{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--acc-fill),var(--acc-deep));color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.slack .nm{font-weight:700}
+.slack .app{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--mute)}
+.slack .tm{color:var(--mute);font-size:12px}
+.slack .here{display:inline-block;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);border-radius:3px;padding:0 4px;font-weight:500}
+.slack .ttl{font-size:16px;font-weight:700;margin:6px 0 4px}
+.slack ul{margin:0;padding-left:1.1em}
+.slack .ctx{color:var(--mute);font-size:12px;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:56px 0 0}
+.route div{padding:16px 18px;border-right:1px solid var(--line);position:relative}
+.route div:last-child{border-right:0}
+.route div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
+.route small{display:block;color:var(--acc2);font-size:13px;font-weight:500}
+.route strong{font-size:17px}
+.route span{display:block;font-size:14px;color:var(--mute)}
+.sec-head{padding:88px 0 8px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sec-head p{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+.feat:nth-of-type(even){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.feat:nth-of-type(even) .txt{order:2}
+.feat h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+.feat p{margin:0 0 12px;color:var(--mute)}
+.feat ul{margin:0;padding:0;list-style:none}
+.feat li{position:relative;padding-left:22px;margin:8px 0}
+.feat li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.feat figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.feat figure img{display:block;width:100%;height:auto}
+.feat figure.crop{max-height:540px}
+.time{color:var(--acc2);font-weight:700;white-space:nowrap}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.cmp{overflow-x:auto;margin:24px 0 0;border:1px solid var(--line);border-radius:12px}
+.cmp table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:14px;color:var(--mute);font-weight:500;background:var(--soft)}
+.cmp thead th.us{color:var(--acc);font-weight:700}
+.cmp td:first-child{font-weight:500;white-space:nowrap}
+.cmp td.us{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.cmp .no{color:var(--mute)}
+.note{color:var(--mute);margin:14px 0 0;max-width:72ch;font-size:15px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.needs div{border:1px solid var(--line);border-radius:12px;padding:20px}
+.needs b{display:block;font-size:18px;margin-bottom:4px}
+.needs p{margin:0;color:var(--mute);font-size:15px}
+.start{background:var(--acc-fill);color:#fff;margin:96px 0 0;padding:clamp(40px,5vw,72px) 0}
+.start h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0}
+.start p{margin:10px 0 0;color:rgba(255,255,255,.88);max-width:62ch}
+.start .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 48px;align-items:center}
+.code{position:relative}
+pre{overflow-x:auto;margin:0;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:18px 20px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgba(255,255,255,.96)}
+pre code{background:none;padding:0;color:inherit}
+pre .c{color:rgba(255,255,255,.74)}
+.copy{position:absolute;top:10px;right:10px;font:500 13px "IBM Plex Sans KR",sans-serif;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
+.copy:focus-visible{outline:2px solid #fff}
+.start .cta .btn{background:#fff;color:var(--acc-deep);border-color:#fff}
+.start .cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+footer{padding:28px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .legal{flex-basis:100%;margin:8px 0 0;font-size:13px;line-height:1.6;max-width:96ch}
+@media(max-width:900px){.feat,.feat:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.feat:nth-of-type(even) .txt{order:0}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route div{border-bottom:1px solid var(--line)}.route div::after{display:none}.needs{grid-template-columns:minmax(0,1fr)}.start .grid{grid-template-columns:minmax(0,1fr)}.slack{position:relative;width:auto;right:auto;margin:-28px 12px 0}.stage{padding-bottom:0}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.bar nav a.hide-s{display:none}}
+
+/* ───────── 가이드 페이지(install · operations · guide) 전용 ─────────
+   소개 페이지와 같은 토큰만 쓴다. 위쪽 규칙은 고치지 않는다. */
+.bar nav a[aria-current=page]{color:var(--acc);font-weight:700}
+.doc-head{padding-top:clamp(32px,5vw,56px)}
+.doc-head h1{font-size:clamp(30px,4.2vw,44px)}
+.doc-head .lead{margin-top:14px}
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 56px;align-items:start;padding-top:40px;padding-bottom:96px}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 108px);overflow-y:auto;font-size:14px;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mute);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);outline:none}
+.toc a.on{color:var(--acc);border-left-color:var(--acc);font-weight:500}
+.prose{max-width:78ch}
+.prose h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.015em;margin:64px 0 12px;text-wrap:balance}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:1.3em}
+.prose li{margin:6px 0}
+.prose .code{margin:16px 0}
+.prose pre{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.prose pre .c{color:var(--mute)}
+.prose .copy{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.prose .copy:focus-visible{outline:2px solid var(--acc)}
+.prose .cmp{margin:16px 0}
+.prose .cmp table{min-width:560px}
+.prose figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.prose figure img{display:block;width:100%;height:auto}
+.steps{list-style:none;counter-reset:s;padding:0!important;margin:20px 0}
+.steps>li{counter-increment:s;position:relative;padding:2px 0 26px 48px;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc-fill);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps>li:last-child{padding-bottom:0}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:38px;bottom:8px;width:1px;background:var(--line)}
+.steps>li>b:first-child{display:block;font-size:17px;margin-bottom:4px}
+.callout{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;background:var(--soft);padding:14px 18px;margin:20px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--warn)}
+.callout.warn>b:first-child{color:var(--warn)}
+.term{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--acc-fill) 35%,transparent)}
+.term .tb{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--soft)}
+.term pre{border:0;border-radius:0;background:none;color:var(--ink);padding:18px 20px}
+.term pre .c{color:var(--mute)}
+.term pre .ok{color:var(--acc);font-weight:700}
+@media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr);padding-top:24px}.toc{position:static;max-height:none;display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line)}.toc a{flex:none;margin:0 0 -1px;border-left:0;border-bottom:2px solid transparent;padding:8px 12px}.toc a.on{border-bottom-color:var(--acc)}}
