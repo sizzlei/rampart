@@ -1,0 +1,79 @@
+/* 문서 화면은 기본 테마의 변수만 바꾼다. 랜딩페이지는 landing.css 에 있다. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-500.woff2') format('woff2');
+}
+
+:root {
+  --vp-c-brand-1: #2152b5;
+  --vp-c-brand-2: #2559c2;
+  --vp-c-brand-3: #2559c2;
+  --vp-c-brand-soft: rgba(37, 89, 194, 0.12);
+  --vp-c-bg-alt: #f3f4f7;
+  --vp-font-family-base: -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', D2Coding, ui-monospace, monospace;
+  --rp-ink: #14171c;
+  --rp-eng-mysql: #9a5200;
+  --rp-eng-postgres: #2b5a80;
+  --rp-eng-oracle: #8e2449;
+}
+.dark {
+  --vp-c-brand-1: #8fb4ff;
+  --vp-c-brand-2: #a9c5ff;
+  --vp-c-brand-3: #2f63cc;
+  --vp-c-brand-soft: rgba(120, 166, 255, 0.14);
+  --vp-c-bg: #1c1d21;
+  --vp-c-bg-alt: #18191c;
+  --vp-c-bg-soft: #292b31;
+  --rp-ink: #e6e8ed;
+  --rp-eng-mysql: #f5ad45;
+  --rp-eng-postgres: #92b9e3;
+  --rp-eng-oracle: #e594bf;
+}
+
+.VPNavBarTitle .logo { height: 24px; margin-right: 8px; }
+.rp-wordmark { font-family: Geist, var(--vp-font-family-base); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--rp-ink); }
+.rp-navcta {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin-left: 16px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--vp-c-brand-3);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: filter 150ms ease;
+}
+.rp-navcta:hover { filter: brightness(1.08); }
+.rp-navcta:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+@media (max-width: 600px) { .rp-navcta { display: none; } }
+
+/* 문서 본문 */
+.vp-doc { word-break: keep-all; overflow-wrap: anywhere; }
+.vp-doc table { word-break: keep-all; }
+.vp-doc th { white-space: nowrap; }
+.vp-doc td:not(:last-child) code { white-space: nowrap; }
+.vp-doc td:last-child code { white-space: normal; }
+.vp-doc .rp-shot { margin: 20px 0; overflow: hidden; border: 1px solid var(--vp-c-divider); border-radius: 10px; }
+.vp-doc .rp-shot a { display: block; }
+.vp-doc .rp-shot img { display: block; width: 100%; height: auto; }

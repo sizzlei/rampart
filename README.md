@@ -6,7 +6,7 @@
 
 > 첫 배포를 준비하고 있습니다. 아직 내려받을 수 있는 파일은 없습니다.
 
-![나의 DB 계정 정보 화면: 그룹에 허용된 DB 3개의 주소와 계정이 보이고 비밀번호는 가려져 있음](docs/images/my-accounts.webp)
+![나의 DB 계정 정보 화면: 그룹에 허용된 DB 3개의 주소와 계정이 보이고 비밀번호는 가려져 있음](site/public/images/my-accounts.webp)
 
 ## 할 수 있는 일
 
@@ -27,19 +27,19 @@
 
 **그룹 DB 접근 제어**
 
-![그룹에 DB 계정을 허용하는 화면](docs/images/group-access.webp)
+![그룹에 DB 계정을 허용하는 화면](site/public/images/group-access.webp)
 
 **계정 검증**
 
-![실제 DB 와 대조해 미등록 계정을 표시한 화면](docs/images/verify.webp)
+![실제 DB 와 대조해 미등록 계정을 표시한 화면](site/public/images/verify.webp)
 
 **DB 정기 점검**
 
-![점검 회차 결과 화면](docs/images/inspection.webp)
+![점검 회차 결과 화면](site/public/images/inspection.webp)
 
 **감사 로그**
 
-![최근 7일의 활동 기록 화면](docs/images/audit.webp)
+![최근 7일의 활동 기록 화면](site/public/images/audit.webp)
 
 </details>
 
@@ -63,10 +63,9 @@
 |---|---|---|---|
 | Rampart 서버 | 화면, 계정과 권한, 정기 점검, 외부 연동 API | 필수 | 첫 배포 준비 중 |
 | [애드온팩](https://sizzlei.github.io/rampart/addons.html) | AWS 의 DB 목록과 테이블 구조 수집, 유지 관리 알림, 스냅샷 · 로그 정리, Jira 옵션 동기화 | 선택 | 첫 배포 준비 중 |
-| 데스크톱 앱 | Rampart 계정으로 로그인해 쓰는 DBA 용 앱과 쿼리 도구 | 선택 | 개발 예정 |
 
 서버만 설치해도 직접 등록한 DB 를 관리할 수 있습니다.
 
 ## 이 레포에 대해
 
-소개 페이지와 설치 안내만 있는 레포입니다. 제품의 소스 코드는 공개하지 않습니다. 질문과 제안은 [이슈](https://github.com/sizzlei/rampart/issues)에 남겨 주세요. 이슈는 누구나 볼 수 있으니 비밀번호나 실제 접속 주소는 적지 말아 주세요.
+소개 페이지와 설명서만 있는 레포입니다. 내용은 `site/` 에 있습니다. 제품의 소스 코드는 공개하지 않습니다. 질문과 제안은 [이슈](https://github.com/sizzlei/rampart/issues)에 남겨 주세요. 이슈는 누구나 볼 수 있으니 비밀번호나 실제 접속 주소는 적지 말아 주세요.
