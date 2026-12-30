@@ -69,7 +69,11 @@
 @media (max-width: 600px) { .rp-navcta { display: none; } }
 
 /* 문서 본문 */
-.vp-doc { word-break: keep-all; overflow-wrap: anywhere; }
+.vp-doc { font-size: 15px; word-break: keep-all; overflow-wrap: anywhere; }
+.vp-doc h1 { font-size: 26px; line-height: 36px; }
+.vp-doc h2 { margin-top: 40px; padding-top: 20px; font-size: 20px; line-height: 28px; }
+.vp-doc h3 { font-size: 17px; line-height: 26px; }
+.vp-doc :is(p, li) { line-height: 1.7; }
 .vp-doc table { word-break: keep-all; }
 .vp-doc th { white-space: nowrap; }
 .vp-doc td:not(:last-child) code { white-space: nowrap; }

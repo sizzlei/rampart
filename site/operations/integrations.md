@@ -7,7 +7,7 @@ description: Slack, 조회 API, Rampart 계정 로그인, AI 도구를 연결하
 
 ## Slack
 
-알림과 본인 인증, 데이터 리포트의 파일 비밀번호 전달에 씁니다. 연결하지 않아도 나머지 기능은 그대로 됩니다.
+알림과 본인 인증, 데이터 리포트의 파일 비밀번호 전달에 씁니다. 연결하지 않아도 나머지 기능은 그대로 쓸 수 있습니다.
 
 1. Slack에서 앱을 만들고 워크스페이스에 설치합니다.
 2. Bot User OAuth Token(`xoxb-…`)을 복사합니다.
@@ -20,7 +20,7 @@ description: Slack, 조회 API, Rampart 계정 로그인, AI 도구를 연결하
 
 외부 시스템이 DB 목록 같은 정보를 읽을 때 씁니다. 「OpenAPI 토큰 관리」에서 토큰을 발급하고 권한 범위를 고릅니다. 이 토큰으로는 읽기만 할 수 있습니다.
 
-발급한 키를 임시 토큰으로 바꾼 뒤 부릅니다.
+발급한 키를 임시 토큰으로 바꾼 뒤 호출합니다.
 
 ```bash
 TOKEN=$(curl -s -X POST https://rampart.example.com/api/v2/external/auth/token \

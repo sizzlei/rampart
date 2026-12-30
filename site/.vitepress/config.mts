@@ -18,13 +18,13 @@ const slugify = (s: string): string =>
     .normalize('NFC');
 
 const sidebar: DefaultTheme.SidebarItem[] = [
-  { text: '설명서 처음', link: '/guide' },
+  { text: '설명서 홈', link: '/guide' },
   {
     text: '시작하기',
     items: [
       { text: '설치', link: '/getting-started/install' },
-      { text: '설치 직후 할 일', link: '/getting-started/after-install' },
-      { text: '첫 계정 보여 주기', link: '/getting-started/first-access' },
+      { text: '설치 후 할 일', link: '/getting-started/after-install' },
+      { text: '첫 계정 공유하기', link: '/getting-started/first-access' },
     ],
   },
   {
@@ -68,8 +68,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
       { text: '백업과 업그레이드', link: '/operations/backup-upgrade' },
     ],
   },
-  { text: '이해하기', items: [{ text: '보안', link: '/concepts/security' }] },
-  { text: '자주 묻는 것', link: '/faq' },
+  { text: '개념', items: [{ text: '보안', link: '/concepts/security' }] },
+  { text: '자주 묻는 질문', link: '/faq' },
   { text: '문제 해결', link: '/troubleshooting' },
 ];
 

@@ -12,13 +12,13 @@ Rampart는 여러 DB의 접속 주소와 계정, 비밀번호, 권한을 한곳�
 :::
 
 - **계정은 그룹에 허용합니다.** 사용자를 그룹에 넣거나 빼면 볼 수 있는 계정도 함께 바뀝니다.
-- **DB는 주소만으로 등록합니다.** IDC나 직접 운영하는 서버의 DB도 됩니다. AWS 계정이 없어도 쓸 수 있습니다.
-- **실제 DB와 대조합니다.** 등록하지 않은 계정이 남아 있는지 찾고, 점검 SQL을 정한 날짜에 실행합니다.
-- **기록을 남깁니다.** 로그인과 권한, 계정, 설정을 바꾼 사람과 접속 IP를 감사 로그에 적습니다.
+- **DB는 주소만으로 등록합니다.** IDC나 직접 운영하는 서버의 DB도 등록할 수 있습니다. AWS 계정이 없어도 쓸 수 있습니다.
+- **실제 DB와 비교합니다.** 등록하지 않은 계정이 남아 있는지 찾고, 점검 SQL을 정한 날짜에 실행합니다.
+- **기록을 남깁니다.** 로그인과 권한, 계정, 설정을 바꾼 사람과 접속 IP를 감사 로그에 남깁니다.
 
 ## 구성
 
-| 구성 | 하는 일 | 필요한가 |
+| 구성 | 역할 | 필수 여부 |
 | --- | --- | --- |
 | Rampart 서버 | 화면과 API, 예약 작업 | 필수 |
 | 메타 DB | 등록 정보와 암호화한 비밀번호를 저장하는 MySQL 8.0 이상 | 필수 |
@@ -31,13 +31,13 @@ Rampart는 여러 DB의 접속 주소와 계정, 비밀번호, 권한을 한곳�
 
 | 엔진 | 계정 작업 · 검증 · 점검 | 스키마 메타 수집 |
 | --- | --- | --- |
-| MySQL | 됩니다 | 됩니다 |
-| PostgreSQL | 됩니다 | 됩니다 |
-| Oracle | 됩니다 | 됩니다 |
+| MySQL | 지원 | 지원 |
+| PostgreSQL | 지원 | 지원 |
+| Oracle | 지원 | 지원 |
 
-## 여기서 시작
+## 읽는 순서
 
-- 처음 설치한다면 [설치](./getting-started/install.md), [설치 직후 할 일](./getting-started/after-install.md), [첫 계정 보여 주기](./getting-started/first-access.md) 순서로 봅니다.
+- 처음 설치한다면 [설치](./getting-started/install.md), [설치 후 할 일](./getting-started/after-install.md), [첫 계정 공유하기](./getting-started/first-access.md) 순서로 봅니다.
 - DB를 관리한다면 [DB 등록](./databases/register.md), [계정 관리](./databases/accounts.md), [계정 검증](./databases/verify.md), [DB 정기 점검](./databases/inspection.md)을 봅니다.
-- 사용자와 권한을 맡았다면 [그룹과 역할](./access/groups-and-roles.md), [사용자 등록과 OTP](./access/users.md)를 봅니다.
-- 도입을 검토한다면 [보안](./concepts/security.md)과 [자주 묻는 것](./faq.md)을 먼저 봅니다.
+- 사용자와 권한을 관리한다면 [그룹과 역할](./access/groups-and-roles.md), [사용자 등록과 OTP](./access/users.md)를 봅니다.
+- 도입을 검토한다면 [보안](./concepts/security.md)과 [자주 묻는 질문](./faq.md)을 먼저 봅니다.

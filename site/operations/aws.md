@@ -1,6 +1,6 @@
 ---
 title: AWS 권한
-description: AWS 계정의 DB를 다룰 때 서버와 대상 Role에 줄 권한입니다.
+description: AWS 계정의 DB를 다룰 때 서버와 대상 Role에 필요한 권한입니다.
 ---
 
 # AWS 권한
@@ -46,7 +46,7 @@ AWS를 쓰지 않으면 건너뜁니다. Role은 두 종류입니다.
 }
 ```
 
-권한은 쓰는 기능만 줍니다. 조회만 주고 시작해도 됩니다.
+사용하는 기능의 권한만 부여합니다. 조회 권한만으로 시작해도 됩니다.
 
 ```json
 {
@@ -65,7 +65,7 @@ AWS를 쓰지 않으면 건너뜁니다. Role은 두 종류입니다.
 | 더할 기능 | 권한 |
 | --- | --- |
 | 태그 관리 | `rds:AddTagsToResource`, `rds:RemoveTagsFromResource`, `secretsmanager:TagResource`, `secretsmanager:UntagResource` |
-| Secret 만들기 · 보기 · 고치기 · 지우기 | `secretsmanager:`의 `CreateSecret`, `GetSecretValue`, `UpdateSecret`, `DeleteSecret`, `RestoreSecret`, `TagResource`. 대상은 정한 이름 앞부분으로 좁힙니다 |
+| Secret 만들기 · 보기 · 고치기 · 지우기 | `secretsmanager:`의 `CreateSecret`, `GetSecretValue`, `UpdateSecret`, `DeleteSecret`, `RestoreSecret`, `TagResource`. 대상은 이름 접두사로 제한합니다 |
 | 마스터 비밀번호를 AWS에서 바꾸기 | `rds:ModifyDBInstance`, `rds:ModifyDBCluster` |
 | DB 복제와 Reader 추가 | 스냅샷 만들기 · 복사 · 공유 · 복원, 인스턴스 만들기 · 바꾸기 · 지우기, 태그 |
 

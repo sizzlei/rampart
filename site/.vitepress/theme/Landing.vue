@@ -10,7 +10,7 @@ const issues = 'https://github.com/sizzlei/rampart/issues';
 const title = ['필요한 DB 계정만,', '필요한 사람에게'];
 const people = [
   ['개발자', '내 그룹에 허용된 DB의 주소와 계정을 봅니다'],
-  ['DBA', '계정을 여러 DB에 한 번에 적용하고 실제 DB와 대조합니다'],
+  ['DBA', '계정을 여러 DB에 한 번에 적용하고 실제 DB와 비교합니다'],
   ['관리자', '그룹과 역할로 권한을 정하고 기록을 확인합니다'],
 ];
 const engines = [
@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
             <span aria-hidden="true"><span v-for="(t, i) in title" :key="i" class="ln" :style="{ '--i': i }"><span>{{ t }}</span></span></span>
           </h1>
           <div class="rp-copy">
-            <p class="rp-lede">여러 DB의 접속 주소와 계정, 비밀번호, 권한을 한곳에서 다룹니다. 여러분의 서버에 설치하고 데이터도 여러분의 MySQL에 저장합니다.</p>
+            <p class="rp-lede">여러 DB의 접속 주소와 계정, 비밀번호, 권한을 한곳에서 관리합니다. 직접 운영하는 서버에 설치하고, 데이터도 직접 운영하는 MySQL에 저장합니다.</p>
             <div class="rp-ctas">
               <a class="rp-btn" :href="withBase('/getting-started/install')">설치 안내</a>
               <a class="rp-link" :href="withBase('/guide')">설명서 읽기 <span aria-hidden="true">→</span></a>
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
 
       <section class="rp-say">
         <div class="rp-wrap rp-g12">
-          <p>비밀번호를 메신저로 주고받는 대신 <span class="rp-mk" data-mk>허용된 사람이 화면에서 직접 봅니다</span>. 누가 언제 무엇을 바꿨는지는 <span class="rp-mk" data-mk>감사 로그에 남습니다</span>.</p>
+          <p>비밀번호를 메신저로 주고받는 대신 <span class="rp-mk" data-mk>허용된 사람이 화면에서 직접 확인합니다</span>. 누가 언제 무엇을 바꿨는지는 <span class="rp-mk" data-mk>감사 로그에 남습니다</span>.</p>
         </div>
       </section>
 
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
             <h2 class="rp-hh"><span class="ln"><span>그룹에 한 번만</span></span> <span class="ln"><span>허용합니다</span></span></h2>
             <p class="rp-d rp-rise">계정을 사람마다 나눠 주지 않습니다. 사용자를 그룹에 넣거나 빼면 볼 수 있는 계정도 함께 바뀝니다.</p>
             <table class="rp-et rp-et--wide rp-rise">
-              <thead><tr><th scope="col">쓰는 사람</th><th scope="col">하는 일</th></tr></thead>
+              <thead><tr><th scope="col">사용자</th><th scope="col">하는 일</th></tr></thead>
               <tbody><tr v-for="p in people" :key="p[0]"><td>{{ p[0] }}</td><td>{{ p[1] }}</td></tr></tbody>
             </table>
           </div>
@@ -126,10 +126,10 @@ onBeforeUnmount(() => {
       <section class="rp-ch">
         <div class="rp-wrap rp-g12">
           <div class="rp-txtR">
-            <h2 class="rp-hh"><span class="ln"><span>어디에 있는 DB든</span></span> <span class="ln"><span>같은 목록에</span></span></h2>
+            <h2 class="rp-hh"><span class="ln"><span>어디에 있는 DB든</span></span> <span class="ln"><span>한 목록에서</span></span></h2>
             <p class="rp-d rp-rise">IDC나 직접 운영하는 서버의 DB를 주소만으로 등록합니다. AWS 계정이 없어도 쓸 수 있습니다.</p>
             <table class="rp-et rp-rise">
-              <thead><tr><th scope="col">엔진</th><th scope="col">할 수 있는 일</th></tr></thead>
+              <thead><tr><th scope="col">엔진</th><th scope="col">지원 기능</th></tr></thead>
               <tbody>
                 <tr v-for="e in engines" :key="e[0]" :data-engine="e[0]">
                   <td><span class="rp-eng"><span class="rp-tile" aria-hidden="true">{{ e[1] }}</span>{{ e[2] }}</span></td>
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
               </tbody>
             </table>
             <ul class="rp-pts rp-rise">
-              <li>접속 암호화와 CA 인증서 확인을 DB마다 고릅니다</li>
+              <li>접속 암호화와 CA 인증서 확인을 DB마다 설정합니다</li>
               <li>AWS 계정을 등록하면 AWS 전용 메뉴가 열립니다</li>
             </ul>
           </div>
@@ -149,13 +149,13 @@ onBeforeUnmount(() => {
       <section class="rp-ch">
         <div class="rp-wrap rp-g12">
           <div class="rp-txtL">
-            <h2 class="rp-hh"><span class="ln"><span>아무도 모르는</span></span> <span class="ln"><span>계정을 찾아냅니다</span></span></h2>
-            <p class="rp-d rp-rise">실제 DB의 계정 목록을 Rampart에 등록된 계정과 양쪽으로 대조합니다.</p>
+            <h2 class="rp-hh"><span class="ln"><span>등록되지 않은</span></span> <span class="ln"><span>계정을 찾아냅니다</span></span></h2>
+            <p class="rp-d rp-rise">실제 DB의 계정 목록과 Rampart에 등록된 계정을 비교합니다.</p>
             <div class="rp-steps">
               <div class="rp-rise"><b>미등록</b><span>DB에만 있는 계정입니다</span></div>
-              <div class="rp-rise"><b>고아</b><span>Rampart에만 있는 계정입니다</span></div>
-              <div class="rp-rise"><b>비밀번호 불일치</b><span>저장된 비밀번호로 접속되는지 골라서 확인합니다</span></div>
-              <div class="rp-rise"><b>회차</b><span>검증할 때마다 결과가 따로 남습니다</span></div>
+              <div class="rp-rise"><b>DB에 없음</b><span>Rampart에만 있는 계정입니다</span></div>
+              <div class="rp-rise"><b>비밀번호 불일치</b><span>저장된 비밀번호로 접속되지 않는 계정입니다</span></div>
+              <div class="rp-rise"><b>검증 이력</b><span>검증할 때마다 결과를 저장합니다</span></div>
             </div>
           </div>
           <div class="rp-picR rp-over rp-rise rp-lo4">
@@ -171,12 +171,12 @@ onBeforeUnmount(() => {
       <section class="rp-ch">
         <div class="rp-wrap rp-g12">
           <div class="rp-txtR">
-            <h2 class="rp-hh"><span class="ln"><span>점검 SQL은</span></span> <span class="ln"><span>한 번만 씁니다</span></span></h2>
-            <p class="rp-d rp-rise">점검 항목마다 엔진별 SQL을 적어 두면 고른 DB에서 실행하고 결과를 회차로 모읍니다.</p>
+            <h2 class="rp-hh"><span class="ln"><span>정기 점검을</span></span> <span class="ln"><span>자동으로 실행합니다</span></span></h2>
+            <p class="rp-d rp-rise">점검 항목에 엔진별 SQL을 등록하면 선택한 DB에서 실행하고 결과를 저장합니다.</p>
             <ul class="rp-pts rp-rise">
-              <li>매일, 매주, 매월, N일 간격으로 자동 실행합니다</li>
+              <li>매일, 매주, 매월, N일 간격으로 예약합니다</li>
               <li>결과를 Excel로 내려받습니다</li>
-              <li>대상별 증적 파일을 서버나 S3에 저장합니다</li>
+              <li>점검 증적 파일을 서버나 S3에 보관합니다</li>
             </ul>
           </div>
           <div class="rp-picL rp-ord2 rp-rise rp-lo2"><Shot k="inspection" alt="DB 정기 점검 화면: 1회차 성공, 대상 2개에서 항목 8건 성공" :sizes="wide" /></div>
@@ -185,27 +185,27 @@ onBeforeUnmount(() => {
 
       <section class="rp-ch">
         <div class="rp-wrap">
-          <div class="rp-g12"><div class="rp-txtL"><h2 class="rp-hh"><span class="ln"><span>손이 많이 가던 일</span></span></h2><p class="rp-d rp-rise">DB마다 접속해서 되풀이하던 작업을 한 화면에서 끝냅니다.</p></div></div>
+          <div class="rp-g12"><div class="rp-txtL"><h2 class="rp-hh"><span class="ln"><span>반복 작업을 줄입니다</span></span></h2><p class="rp-d rp-rise">DB마다 접속해서 하던 작업을 한 화면에서 처리합니다.</p></div></div>
           <div class="rp-mods">
             <div class="rp-mod rp-rise">
               <div class="rp-demo" aria-hidden="true"><div class="rp-mini"><b>비밀번호 일괄 변경</b><div><span>승인 티켓</span><code>DEV-120</code></div><div><span>OTP</span><code>••• •••</code></div></div></div>
               <h3>비밀번호 일괄 변경</h3>
-              <p>승인 티켓 번호와 OTP를 받고, 바꾼 결과를 회차로 남깁니다.</p>
+              <p>승인 티켓 번호와 OTP를 확인한 뒤 변경하고, 결과를 이력으로 남깁니다.</p>
             </div>
             <div class="rp-mod rp-rise">
               <div class="rp-demo" aria-hidden="true"><div class="rp-mini"><b>dba_audit</b><div><span>orders-db</span><span>적용됨</span></div><div><span>analytics-pg</span><span>적용됨</span></div></div></div>
               <h3>공통 계정</h3>
-              <p>점검용 계정을 한 번 정의해 여러 DB에 만들고 필요 없으면 회수합니다.</p>
+              <p>점검용 계정을 한 번 정의해 여러 DB에 만들고, 필요 없으면 한 번에 지웁니다.</p>
             </div>
             <div class="rp-mod rp-rise">
               <div class="rp-demo" aria-hidden="true"><div class="rp-mini"><b>임시 계정 페이지</b><div><span>기간</span><span>2027-01-31까지</span></div><div><span>열 때</span><span>인증 코드 확인</span></div></div></div>
               <h3>임시 계정 페이지</h3>
-              <p>외부 사람에게 기간을 정해 계정을 보여 줍니다.</p>
+              <p>외부 사용자에게 정한 기간 동안만 계정을 공유합니다.</p>
             </div>
             <div class="rp-mod rp-rise">
               <div class="rp-demo" aria-hidden="true"><div class="rp-mini"><b>키스토어</b><div><span>결제 API 키</span><code>••••••••</code></div><div><span>공유 그룹</span><span>order-dev</span></div></div></div>
               <h3>키스토어</h3>
-              <p>API 키 같은 비밀값을 암호화해 그룹이 함께 보관합니다.</p>
+              <p>API 키 같은 비밀값을 암호화해 저장하고 그룹과 공유합니다.</p>
             </div>
           </div>
         </div>
@@ -214,14 +214,14 @@ onBeforeUnmount(() => {
       <section class="rp-ch">
         <div class="rp-wrap rp-g12">
           <div class="rp-txtL">
-            <h2 class="rp-hh"><span class="ln"><span>애드온을 켜면</span></span> <span class="ln"><span>스스로 채워집니다</span></span></h2>
-            <p class="rp-d rp-rise">AWS의 DB 목록과 테이블 구조를 정한 간격마다 모읍니다. 테이블의 데이터는 읽지 않습니다.</p>
+            <h2 class="rp-hh"><span class="ln"><span>DB 목록과 구조를</span></span> <span class="ln"><span>자동으로 수집합니다</span></span></h2>
+            <p class="rp-d rp-rise">애드온을 켜면 AWS의 DB 목록과 테이블 구조를 주기적으로 수집합니다. 테이블의 데이터는 읽지 않습니다.</p>
             <ul class="rp-pts rp-rise">
-              <li>「주문」처럼 코멘트에 적은 말로 테이블을 찾습니다</li>
-              <li>겹치는 인덱스와 구조가 바뀐 이력을 보여 줍니다</li>
+              <li>「주문」처럼 코멘트에 있는 단어로 테이블을 검색합니다</li>
+              <li>중복된 인덱스와 구조 변경 이력을 보여 줍니다</li>
               <li>유지 관리 예정과 만료되는 DB를 Slack으로 알립니다</li>
             </ul>
-            <p class="rp-more rp-rise"><a class="rp-link" :href="withBase('/addons/overview')">애드온 일곱 가지 <span aria-hidden="true">→</span></a></p>
+            <p class="rp-more rp-rise"><a class="rp-link" :href="withBase('/addons/overview')">애드온 7종 보기 <span aria-hidden="true">→</span></a></p>
           </div>
           <div class="rp-picR rp-rise"><Shot k="schema-search" alt="스키마 메타 화면: 「주문」으로 찾은 테이블 5개가 DB, 코멘트, 행 수, 크기와 함께 보임" :sizes="wide" /></div>
         </div>
@@ -230,12 +230,12 @@ onBeforeUnmount(() => {
       <section class="rp-ch rp-ch--tight">
         <div class="rp-wrap rp-g12">
           <div class="rp-txtR">
-            <h2 class="rp-hh"><span class="ln"><span>맡긴 비밀번호는</span></span> <span class="ln"><span>이렇게 지킵니다</span></span></h2>
-            <p class="rp-d rp-rise">DB 비밀번호와 OTP는 마스터 키로 암호화하고, 마스터 키는 패스프레이즈나 AWS KMS로 감쌉니다.</p>
+            <h2 class="rp-hh"><span class="ln"><span>비밀번호는</span></span> <span class="ln"><span>암호화해 저장합니다</span></span></h2>
+            <p class="rp-d rp-rise">DB 비밀번호와 OTP는 마스터 키로 암호화하고, 마스터 키는 패스프레이즈나 AWS KMS로 한 번 더 암호화합니다.</p>
             <ul class="rp-pts rp-rise">
               <li>이메일과 OTP로 로그인하고, 연속으로 틀리면 잠깁니다</li>
-              <li>실제 DB를 한꺼번에 바꾸는 작업은 OTP를 다시 받습니다</li>
-              <li>화면이 외부 CDN을 부르지 않습니다</li>
+              <li>실제 DB를 한꺼번에 바꾸는 작업은 OTP를 다시 확인합니다</li>
+              <li>외부 CDN을 사용하지 않습니다</li>
             </ul>
             <p class="rp-more rp-rise"><a class="rp-link" :href="withBase('/concepts/security')">보안 자세히 보기 <span aria-hidden="true">→</span></a></p>
           </div>
@@ -245,10 +245,10 @@ onBeforeUnmount(() => {
 
       <section class="rp-ch">
         <div class="rp-wrap">
-          <div class="rp-g12"><div class="rp-txtL"><h2 class="rp-hh"><span class="ln"><span>준비할 것은 셋입니다</span></span></h2></div></div>
+          <div class="rp-g12"><div class="rp-txtL"><h2 class="rp-hh"><span class="ln"><span>설치에 필요한 것</span></span></h2></div></div>
           <div class="rp-cols3">
-            <div class="rp-rise"><b>서버 하나</b><p>실행 파일 하나로 돕니다. CPU 1개, 메모리 512MB로 시작할 수 있습니다.</p></div>
-            <div class="rp-rise"><b>MySQL 하나</b><p>8.0 이상이면 됩니다. 테이블은 설치 마법사가 만듭니다.</p></div>
+            <div class="rp-rise"><b>서버 1대</b><p>실행 파일 하나만 있으면 됩니다. CPU 1개, 메모리 512MB로 시작할 수 있습니다.</p></div>
+            <div class="rp-rise"><b>MySQL</b><p>8.0 이상이 필요합니다. 테이블은 설치 마법사가 만듭니다.</p></div>
             <div class="rp-rise"><b>OTP 앱</b><p>비밀번호 대신 OTP로 로그인합니다. Slack과 AWS 연동은 선택입니다.</p></div>
           </div>
         </div>
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
         <nav aria-label="아래쪽 메뉴">
           <a :href="withBase('/guide')">설명서</a>
           <a :href="withBase('/addons/overview')">애드온</a>
-          <a :href="withBase('/faq')">자주 묻는 것</a>
+          <a :href="withBase('/faq')">자주 묻는 질문</a>
           <a :href="issues">문의</a>
         </nav>
         <p class="fine">화면은 예시 데이터로 찍었습니다. MySQL, Oracle, PostgreSQL, Amazon Web Services, Slack은 각 소유자의 상표이며, Rampart는 이들과 제휴하거나 보증을 받은 제품이 아닙니다.</p>
