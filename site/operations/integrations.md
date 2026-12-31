@@ -1,9 +1,18 @@
 ---
 title: 연동
-description: Slack, 조회 API, Rampart 계정 로그인, AI 도구를 연결하는 방법입니다.
+description: 연결할 수 있는 서비스와 Slack을 설정하는 방법입니다.
 ---
 
 # 연동
+
+| 연결할 것 | 용도 |
+| --- | --- |
+| [Slack](#slack) | 알림, 본인 인증, 리포트 파일의 비밀번호 전달 |
+| [조회 API](../integrations/openapi.md) | 외부 시스템이 DB 목록과 계정을 읽습니다 |
+| [SSO 연동](../integrations/sso.md) | 다른 서비스가 Rampart 계정으로 로그인합니다 |
+| [AI 도구(MCP)](../integrations/mcp.md) | AI 도구가 테이블 구조를 찾습니다 |
+| [데스크톱 앱](../integrations/desktop-apps.md) | ArgusQuery와 ArgusDesk를 Rampart 계정으로 씁니다 |
+| [애드온팩](../addons/connect.md) | AWS와 스키마 메타를 수집합니다 |
 
 ## Slack
 
@@ -16,23 +25,12 @@ description: Slack, 조회 API, Rampart 계정 로그인, AI 도구를 연결하
 
 앱에 줄 권한 목록은 첫 배포 때 앱 매니페스트로 함께 제공합니다.
 
-## 조회 API
+### Slack을 쓰는 곳
 
-외부 시스템이 DB 목록 같은 정보를 읽을 때 씁니다. 「OpenAPI 토큰 관리」에서 토큰을 발급하고 권한 범위를 고릅니다. 이 토큰으로는 읽기만 할 수 있습니다.
-
-발급한 키를 임시 토큰으로 바꾼 뒤 호출합니다.
-
-```bash
-TOKEN=$(curl -s -X POST https://rampart.example.com/api/v2/external/auth/token \
-  -H "Authorization: Bearer $RAMPART_API_KEY" | jq -r .data.TempToken)
-curl -s https://rampart.example.com/api/v2/external/environments \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-## Rampart로 로그인하는 서비스
-
-다른 서비스가 Rampart 계정으로 로그인하게 합니다. 시스템 설정의 SSO 연동에서 서비스를 등록하면 연동 가이드에 설정값의 예가 나옵니다. 토큰은 `Authorization` 헤더로만 받습니다.
-
-## AI 도구
-
-아바타 메뉴의 「나의 MCP 연결」에서 연결합니다. AI 도구가 스키마 메타를 찾아볼 수 있고, 볼 수 있는 범위는 연결한 사용자의 권한을 따릅니다.
+| 기능 | 연결하지 않으면 |
+| --- | --- |
+| 가입할 때 본인 인증 | 관리자가 승인하고 등록 코드를 전합니다 |
+| 관리자 알림 채널 | 화면의 알림으로만 봅니다 |
+| 정기 점검과 감사 로그 백업의 결과 알림 | 화면의 실행 이력에서 봅니다 |
+| 데이터 리포트의 Excel 비밀번호 | Excel을 내려받을 수 없습니다. 화면에서 보는 것은 됩니다 |
+| 퇴사자 동기화 | Slack에서 비활성화된 사용자를 자동으로 정리하지 않습니다 |

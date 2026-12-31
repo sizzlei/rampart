@@ -28,12 +28,24 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
+    text: '사용자 화면',
+    items: [
+      { text: '나의 DB 계정 정보', link: '/using/my-accounts' },
+      { text: '키스토어', link: '/using/keystore' },
+      { text: '스키마 메타 찾기', link: '/using/schema-search' },
+      { text: '대시보드와 알림', link: '/using/dashboard' },
+    ],
+  },
+  {
     text: 'DB와 계정',
     items: [
       { text: 'DB 등록', link: '/databases/register' },
+      { text: 'DB 목록과 상세', link: '/databases/manage' },
       { text: '계정 관리', link: '/databases/accounts' },
       { text: '계정 검증', link: '/databases/verify' },
       { text: 'DB 정기 점검', link: '/databases/inspection' },
+      { text: '임시 계정 페이지', link: '/databases/temp-pages' },
+      { text: '스키마 메타 관리', link: '/databases/schema-meta' },
       { text: '데이터 리포트', link: '/databases/reports' },
     ],
   },
@@ -43,6 +55,20 @@ const sidebar: DefaultTheme.SidebarItem[] = [
       { text: '그룹과 역할', link: '/access/groups-and-roles' },
       { text: '사용자 등록과 OTP', link: '/access/users' },
       { text: '감사 로그', link: '/access/audit-log' },
+      { text: '감사 로그 백업', link: '/access/audit-backup' },
+    ],
+  },
+  {
+    text: 'AWS 기능',
+    items: [
+      { text: '소개와 켜고 끄기', link: '/aws/overview' },
+      { text: 'DB 복제', link: '/aws/db-clone' },
+      { text: 'Reader와 마스터 비밀번호', link: '/aws/reader-and-master' },
+      { text: 'Secret Key', link: '/aws/secrets' },
+      { text: '보안 그룹', link: '/aws/security-groups' },
+      { text: '운영 리포트', link: '/aws/backup-report' },
+      { text: '태그 관리', link: '/aws/tags' },
+      { text: 'AWS 권한', link: '/operations/aws' },
     ],
   },
   {
@@ -57,12 +83,21 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
+    text: '연동',
+    items: [
+      { text: '연동 소개와 Slack', link: '/operations/integrations' },
+      { text: '조회 API', link: '/integrations/openapi' },
+      { text: 'SSO 연동', link: '/integrations/sso' },
+      { text: 'AI 도구(MCP)', link: '/integrations/mcp' },
+      { text: '데스크톱 앱', link: '/integrations/desktop-apps' },
+    ],
+  },
+  {
     text: '운영',
     items: [
       { text: '실행 방법', link: '/operations/run' },
       { text: '네트워크와 프록시', link: '/operations/network' },
-      { text: 'AWS 권한', link: '/operations/aws' },
-      { text: '연동', link: '/operations/integrations' },
+      { text: '시스템 상태', link: '/operations/system-status' },
       { text: '시스템 설정', link: '/operations/settings' },
       { text: '라이센스', link: '/operations/license' },
       { text: '백업과 업그레이드', link: '/operations/backup-upgrade' },

@@ -34,4 +34,4 @@ description: 등록 코드로 사용자를 등록하는 방법과 OTP를 분실�
 
 ## 다른 서비스에 Rampart 계정으로 로그인
 
-사내 서비스가 Rampart 계정으로 로그인하게 할 수 있습니다. [연동](../operations/integrations.md#rampart로-로그인하는-서비스)을 봅니다.
+사내 서비스가 Rampart 계정으로 로그인하게 할 수 있습니다. [SSO 연동](../integrations/sso.md)을 봅니다.

@@ -5,7 +5,7 @@ description: AWS 계정의 DB를 다룰 때 서버와 대상 Role에 필요한 �
 
 # AWS 권한
 
-AWS를 쓰지 않으면 건너뜁니다. Role은 두 종류입니다.
+AWS를 쓰지 않으면 건너뜁니다. 어떤 기능이 있는지는 [AWS 기능 소개](../aws/overview.md)에 있습니다. Role은 두 종류입니다.
 
 ```text
 서버의 Role  ──AssumeRole──▶  AWS 계정마다 하나씩 둔 대상 Role
